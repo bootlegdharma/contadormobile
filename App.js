@@ -1,4 +1,6 @@
 import { useState } from "react";
+import colors from "./colors";
+
 import {
   StatusBar,
   StyleSheet,
@@ -12,16 +14,40 @@ import {
 export default function App() {
   const [nome, setNome] = useState("");
   const [contador, setContador] = useState(0);
-  const [temaEscuro, setTemaEscuro] = useState(false);
+  const [tema, setTema] = useState("claro");
 
-  const corFundo = temaEscuro ? "#0F172A" : "#F1F5F9";
-  const corTexto = temaEscuro ? "#F8FAFC" : "#0F172A";
+  const temaEscuro = tema === "escuro";
+  const temaRoxo = tema === "roxo";
+
+  const corFundo = temaEscuro
+    ? "#0F172A"
+    : temaRoxo
+      ? colors.purpleTheme.background
+      : "#F1F5F9";
+
+  const corTexto = temaEscuro
+    ? "#F8FAFC"
+    : temaRoxo
+      ? colors.purpleTheme.text
+      : "#0F172A";
+
+  const corCartao = temaRoxo
+    ? colors.purpleTheme.card
+    : temaEscuro
+      ? "#1E293B"
+      : "#FFFFFF";
+
+  const corVisor = temaRoxo
+    ? colors.purpleTheme.display
+    : temaEscuro
+      ? "#334155"
+      : "#EEF2FF";
 
   return (
     <View style={[styles.container, { backgroundColor: corFundo }]}>
       <StatusBar barStyle={temaEscuro ? "light-content" : "dark-content"} />
       <ScrollView contentContainerStyle={styles.conteudo}>
-        <View style={styles.cartao}>
+        <View style={[styles.cartao, { backgroundColor: corCartao }]}>
           <Text style={styles.titulo}>Meu Primeiro Aplicativo</Text>
           <Text style={styles.subtitulo}>Programação Mobile I</Text>
 
@@ -37,7 +63,7 @@ export default function App() {
             {nome.trim() ? `Olá, ${nome}!` : "Olá, estudante!"}
           </Text>
 
-          <View style={styles.visor}>
+          <View style={[styles.visor, { backgroundColor: corVisor }]}>
             <Text style={styles.rotulo}>CONTADOR</Text>
             <Text style={styles.numero}>{contador}</Text>
           </View>
@@ -81,7 +107,15 @@ export default function App() {
 
             <Pressable
               style={[styles.botao, styles.botaoTema]}
-              onPress={() => setTemaEscuro((valor) => !valor)}
+              onPress={() =>
+                setTema((valor) =>
+                  valor === "claro"
+                    ? "escuro"
+                    : valor === "escuro"
+                      ? "roxo"
+                      : "claro",
+                )
+              }
             >
               <Text style={styles.textoBotao}>Mudar tema</Text>
             </Pressable>
@@ -110,7 +144,7 @@ const styles = StyleSheet.create({
   cartao: {
     width: "100%",
     maxWidth: 430,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.purpleTheme.card,
     borderRadius: 22,
     padding: 22,
     elevation: 4,
@@ -121,7 +155,7 @@ const styles = StyleSheet.create({
   titulo: {
     fontSize: 23,
     fontWeight: "700",
-    color: "#1E3A8A",
+    color: colors.purpleTheme.text,
     textAlign: "center",
   },
   subtitulo: {
@@ -146,7 +180,7 @@ const styles = StyleSheet.create({
     marginVertical: 15,
   },
   visor: {
-    backgroundColor: "#EEF2FF",
+    backgroundColor: colors.purpleTheme.display,
     borderRadius: 18,
     padding: 20,
     alignItems: "center",
@@ -163,7 +197,7 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
   mensagem: {
-    color: "#15803D",
+    color: colors.warning,
     fontWeight: "700",
     textAlign: "center",
     marginBottom: 14,
@@ -185,7 +219,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   botaoMenos: {
-    backgroundColor: "#2563EB",
+    backgroundColor: colors.primary,
     marginRight: 6,
   },
   botaoMais: {
